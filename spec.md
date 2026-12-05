@@ -74,14 +74,14 @@ This specification is an overview for implementing the cases directly with JavaS
 
 **Intention:** Create reusable authenticated state for storefront tests.
 
-**Expected behavior:** After a successful sign-in, browser storage state is saved to .auth/user.json.
+**Expected behavior:** After a successful sign-in, browser storage state is saved to storagestate/TC05-user.json.
 
 **Steps:**
 1. Navigate to https://www.saucedemo.com/.
 2. Locate the username and password fields; enter the standard demo credentials.
 3. Locate and click the Login button.
 4. Wait for the inventory page to load.
-5. Save the browser context storage state to .auth/user.json.
+5. Save the browser context storage state to storagestate/TC05-user.json.
 
 ### TC06 - Saved authentication is isolated to its context
 
