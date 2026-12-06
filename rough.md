@@ -25,43 +25,16 @@ Playwright Test Techniques Covered
 
 
 //====================================================================
-SauceDemo Playwright Project — Progress Checkpoint
-Date: 6 December 2026
-Completed so far
-- Created a Playwright automation framework using JavaScript.
-- Configured baseURL and testIdAttribute.
-- Implemented environment variables for login credentials.
-- Created the reusable getCredentials() utility with validation.
-- Automated positive and negative login scenarios.
-- Implemented authentication storage state and browser context isolation.
-- Automated product sorting, cart operations and checkout.
-- Implemented price calculation and mandatory field validations.
-- Implemented external website validation.
-- Created invalid-login-data.js for data-driven testing.
-- Grouped TC02–TC04 using a traditional JavaScript for loop.
-- Implemented @smoke, @regression, @setup and @external tagging.
-- Successfully executed all 14 tests before POM refactoring.
-- Created the pages folder and login-page.js.
-- Implemented the LoginPage class, constructor and reusable locators.
-- Created the reusable asynchronous login() method.
-- Successfully refactored TC01 and setup.js using POM.
-- Removed duplicate credential validation.
-- Centralized dotenv configuration in playwright.config.js.
-- Successfully executed TC01 and the setup test after refactoring.
-Pending tasks
-- [ ] Refactor the TC02–TC04 data-driven loop using POM.
-- [ ] Refactor TC05 using POM.
-- [ ] Create page objects for the remaining application pages.
-- [ ] Implement reusable custom fixtures.
-- [ ] Review and simplify authentication setup.
-- [ ] Verify the total test execution count.
-- [ ] Configure cross-browser testing.
-- [ ] Implement GitHub Actions CI/CD.
-- [ ] Improve test reporting.
-- [ ] Execute the complete regression suite after refactoring.
-- [ ] Create a professional README.
-- [ ] Prepare the project for GitHub and interviews.
-Exact stopping point
-File: test-cases.spec.js
+Sure, pulling that together now. Here’s where things stand now. Done: built the JavaScript Playwright suite for login, sorting, cart, checkout, validation, and external links; configured environment-based credentials, saved authentication, browser context isolation, and test tags; merged the experiment branch into main; refactored tests to page objects, added a shared checkout form method, centralized shop data for tests nine through eleven. Verified all 14 tests pass. Pending: add reusable Playwright fixtures starting with LoginPage; review and simplify authentication setup; configure cross-browser coverage, GitHub Actions, and reporting; and rerun the full suite after those changes; plus the readme, GitHub prep, and interview prep.
 
-Current task: Refactoring the TC02–TC04 for loop using LoginPage.
+Done
+- Built the JavaScript Playwright suite covering login, sorting, cart, checkout, validation, and external links
+- Configured environment-based credentials, saved authentication, browser context isolation, and test tags
+- Merged the experiment branch into main and verified that main was the only local branch
+- Refactored the tests to use page objects and a shared checkout form method
+- Centralized product and customer data for TC09–TC11. All 14 tests passed after the change
+Pending
+- Add reusable Playwright fixtures, starting with LoginPage
+- Review and simplify authentication setup
+- Configure cross-browser coverage and GitHub Actions, improve reporting, and rerun the full suite after those changes
+- Write the README and prepare the project for GitHub and interviews

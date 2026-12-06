@@ -4,6 +4,7 @@ export class LoginPage {
         this.username = page.getByPlaceholder("Username");
         this.password = page.getByPlaceholder("Password");
         this.loginButton = page.getByTestId("login-button");
+        this.inventoryAccessError = page.getByText("Epic sadface: You can only access '/inventory.html' when you are logged in.");
     }
 
     async login(username, password) {
