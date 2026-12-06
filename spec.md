@@ -324,3 +324,17 @@ This specification is an overview for implementing the cases directly with JavaS
 5. Retrieve the order directly through the API.
 6. Verify the saved order still has the original total of 5998 cents.
 
+
+### TC25 - X footer link opens the live Sauce Labs X page
+**Intention:** Confirm that the X footer link navigates to the actual Sauce Labs X page in a separate tab without mocking.
+
+**Expected behavior:** A new tab opens at https://x.com/saucelabs, and the original tab remains on inventory.
+
+**Steps:**
+1. Open inventory using the saved browser state.
+2. Locate the X footer link.
+3. Start waiting for the popup before clicking the link.
+4. Click the X footer link and capture the newly opened tab.
+5. Verify that the popup URL matches the actual Sauce Labs X URL.
+6. Confirm that the original page remains on inventory.
+Note: This test depends on the external website and verifies navigation, not the successful rendering of the profile content.

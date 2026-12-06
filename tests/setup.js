@@ -1,17 +1,13 @@
-import "dotenv/config";
+import { LoginPage } from "../pages/login-page";
+import { getCredentials } from "../utils/getCredentials.js";
 import { test, expect } from "@playwright/test";
 
-test("save login state", async ({ page }) => {
-    const username = process.env.SAUCEDEMO_USERNAME;
-    const password = process.env.SAUCEDEMO_PASSWORD;
-
-    if (!username || !password) {
-        throw new Error("Check that your SauceDemo username and password are set.")
-    }
+test("Save login state", async ({ page }) => {
+  
+    const loginPage = new LoginPage(page);
+    const credentials = getCredentials();
     await page.goto("/");
-    await page.getByPlaceholder("Username").fill(username);
-    await page.getByPlaceholder("Password").fill(password);
-    await page.getByTestId("login-button").click();
+    await loginPage.login(credentials.username, credentials.password);
     await expect(page).toHaveURL("/inventory.html");
     await page.context().storageState({ path: "storagestate/setup-user.json" });
 });
