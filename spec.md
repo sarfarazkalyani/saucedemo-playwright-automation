@@ -1,6 +1,6 @@
 # Sauce Demo Test Specification
 
-This specification describes what the Sauce Demo tests check and what results to expect. The JavaScript and Playwright suite covers sign-in, login errors, saved sessions, logout, product sorting, and cart changes. It also checks checkout totals, order confirmation, postal code validation, and whether the X footer link opens in a new tab. Locators are defined in the test code.
+This specification describes what the Sauce Demo tests check and what results to expect. The JavaScript and Playwright suite covers sign-in, login errors, saved sessions, logout, product sorting, and cart changes. It also checks checkout total, order confirmation, postal code validation, and whether the X footer link opens in a new tab. Locators are defined in the test code.
 
 ## URLs and setup
 

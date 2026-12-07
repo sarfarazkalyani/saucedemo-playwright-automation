@@ -24,13 +24,6 @@ npm ci
 npx playwright install chromium
 ```
 
-Create a root `.env` file with your Sauce Demo credentials:
-
-```dotenv
-SAUCEDEMO_USERNAME=your_demo_username
-SAUCEDEMO_PASSWORD=your_demo_password
-```
-
 | Task | Command |
 | --- | --- |
 | Run the default suite | `npx playwright test` |
@@ -41,8 +34,6 @@ SAUCEDEMO_PASSWORD=your_demo_password
 | Rerun failures from the most recent run | `npx playwright test --last-failed` |
 | Open the HTML report | `npx playwright show-report` |
 
-Firefox and WebKit projects are available as commented examples in `playwright.config.js`. To try one, uncomment its project, install the browser with `npx playwright install firefox` or `npx playwright install webkit`, and select it with `--project=firefox` or `--project=webkit`.
-
 ## How the tests are organized
 
 - [Page objects](pages/) keep locators and common UI actions in one place. [Fixtures](tests/fixtures.js) give each test the page objects it requests.
@@ -50,6 +41,10 @@ Firefox and WebKit projects are available as commented examples in `playwright.c
 - [Test data](test-data/) drives rejected-login cases and keeps checkout inputs and expected totals together.
 
 ## GitHub Actions and reports
+
+[Open the interactive Playwright report](https://sarfarazkalyani.github.io/saucedemo-playwright-automation/)
+
+The published report updates after a clean run on `main`.
 
 The [Playwright Tests workflow](https://github.com/sarfarazkalyani/saucedemo-playwright-automation/actions/workflows/playwright.yml) runs on pushes and pull requests targeting `main` or `master`. It uses one worker in CI and reads `SAUCEDEMO_USERNAME` and `SAUCEDEMO_PASSWORD` from repository secrets.
 
