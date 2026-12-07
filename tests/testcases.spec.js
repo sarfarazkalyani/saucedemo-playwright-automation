@@ -4,7 +4,7 @@ import { expect } from "@playwright/test";
 import { customTest as test } from "./fixtures.js";
 import { shopData } from "../test-data/shop-data.js";
 
-test("TC01 - Standard user login reaches inventory - @smoke @regression", async ({ page, loginPage, inventoryPage  }) => {
+test("TC01 - Standard user login reaches inventory - @smoke @regression", async ({ page, loginPage, inventoryPage }) => {
   const credentials = getCredentials();
   await page.goto("/");
   await loginPage.login(credentials.username, credentials.password);
@@ -14,7 +14,7 @@ test("TC01 - Standard user login reaches inventory - @smoke @regression", async 
 
 for (let i = 0; i < invalidLogins.length; i++) {
   const invalidLogin = invalidLogins[i];
-  test(invalidLogin.testName, async ({ page, loginPage  }) => {
+  test(invalidLogin.testName, async ({ page, loginPage }) => {
     await page.goto("/");
     await loginPage.login(invalidLogin.username, invalidLogin.password);
     await expect(page.getByText(invalidLogin.expectedError)).toBeVisible();
@@ -22,8 +22,7 @@ for (let i = 0; i < invalidLogins.length; i++) {
   });
 }
 
-
-test("TC05 - Authenticated browser state is saved - @setup", async ({ page, loginPage  }) => {
+test("TC05 - Authenticated browser state is saved - @setup", async ({ page, loginPage }) => {
   const credentials = getCredentials();
   await page.goto("/");
   await loginPage.login(credentials.username, credentials.password);
@@ -35,7 +34,7 @@ test.describe("Authenticated UI Tests", () => {
   test.use({ storageState: "storagestate/setup-user.json" });
 
   test("TC06 - Saved authentication is isolated to its context - @regression", async ({ browser, page, inventoryPage }) => {
-   
+
     await page.goto("/inventory.html");
     await expect(page).toHaveURL("/inventory.html");
     await expect(inventoryPage.productsHeading).toBeVisible();
@@ -83,7 +82,7 @@ test.describe("Authenticated UI Tests", () => {
     }
   });
 
-  test("TC09 - Backpack can be added to and removed from cart - @smoke @regression", async ({ page, inventoryPage, cartPage  }) => {
+  test("TC09 - Backpack can be added to and removed from cart - @smoke @regression", async ({ page, inventoryPage, cartPage }) => {
 
     await page.goto("/inventory.html");
     await inventoryPage.addBackpackToCartButton.click();
@@ -128,6 +127,7 @@ test.describe("Authenticated UI Tests", () => {
   });
 
   test("TC12 - X footer link opens in a separate tab - @regression", async ({ page, inventoryPage }) => {
+
 
     await page.goto("/inventory.html");
     await page.context().route("https://x.com/saucelabs", async (route) => {

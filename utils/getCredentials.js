@@ -7,4 +7,5 @@ export function getCredentials() {
   }
 
   return { username, password };
+
 }
